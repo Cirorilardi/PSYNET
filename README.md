@@ -6,8 +6,6 @@ Ciro Rosario Ilardi · Version 0.21.33 · jamovi Solid 2.7.41
 
 PSYNET estimates an undirected, cross-sectional **Gaussian graphical model** from ordinal questionnaire items or continuous test scores. Each edge represents the association between two nodes after accounting for the other nodes in the network.
 
-**How does an association change after accounting for the other variables?** Follow the same pair of nodes from its zero-order correlation to its fitted edge weight, compare estimates across regularization settings, and inspect its bootstrap interval. At the node level, examine which items or scores are most strongly connected and how well their centrality profile holds up as participants are removed.
-
 ## Install on Windows
 
 **With a compiled module**, open **jamovi Solid 2.7.41 (Windows x64)**. Choose **Modules (+) → jamovi library → Side-load** and select `PSYNET_0.21.33_Windows_x64_Solid_2.7.41.jmo`.
