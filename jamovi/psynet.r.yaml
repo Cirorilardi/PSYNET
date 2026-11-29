@@ -1,0 +1,428 @@
+---
+name:  psynet
+title: Psychometric Network Analysis
+jrs:   '1.1'
+
+refs:
+    - borsboom2021
+    - bringmann2019
+    - burger2023
+    - epskamp2018
+    - haslbeck2018
+    - tosi2026
+    - williams2020
+
+items:
+
+    # ==========================================================================
+    # 1. MODULAR INCREMENTAL STATE CACHES (SEPARATE clearWith PER STAGE)
+    # ==========================================================================
+
+    - name:  coreState
+      title: Core GGM State
+      type:  Preformatted
+      visible: false
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  metricsState
+      title: Node Metrics State
+      type:  Preformatted
+      visible: false
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+          - computeDegree
+          - computeNodeMeanWeight
+          - computeStrength
+          - computeExpectedInfluence
+          - computeCloseness
+          - computeBetweenness
+          - computePredictability
+
+    - name:  bootEdgeState
+      title: Nonparametric Bootstrap State
+      type:  Preformatted
+      visible: false
+      clearWith: []
+
+    - name:  bootCaseState
+      title: Case-Dropping Bootstrap State
+      type:  Preformatted
+      visible: false
+      clearWith: []
+
+    - name:  bootDisplayState
+      title: Bootstrap Display State
+      type:  Preformatted
+      visible: false
+      clearWith: []
+
+    - name:  psynetOutputStyle
+      title: ""
+      type:  Html
+      visible: true
+      clearWith: []
+
+    - name:  statusNotice
+      title: Analysis Status and Notes
+      type:  Html
+      visible: false
+      clearWith: []
+
+    - name:  codingTable
+      title: Ordinal Category Coding
+      type:  Table
+      visible: (tableOrdinalCoding && measurementLevel:ordinal)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+
+    # ==========================================================================
+    # 2. ANALYTICAL TABLES (INDIVIDUALLY TOGGLED & TARGETED clearWith)
+    # ==========================================================================
+
+    - name:  networkSummary
+      title: Global Network Summary
+      type:  Table
+      visible: (tableNetworkSummary)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  nodeDiagnostics
+      title: Node Diagnostics
+      type:  Table
+      visible: (tableNodeDiagnostics)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+
+    - name:  mardiaRaw
+      title: "Mardia's Test (Raw Scores)"
+      type:  Table
+      visible: (tableMardiaRaw && measurementLevel:continuous)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+
+    - name:  mardiaNpn
+      title: "Mardia's Descriptive Moments (Normal Scores)"
+      type:  Table
+      visible: (tableMardiaNpn && useNpn && measurementLevel:continuous)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+
+    - name:  nodeMetrics
+      title: Node Metrics
+      type:  Table
+      visible: (tableNodeMetrics)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+          - computeDegree
+          - computeNodeMeanWeight
+          - computeStrength
+          - computeExpectedInfluence
+          - computeCloseness
+          - computeBetweenness
+          - computePredictability
+
+    - name:  diffVariability
+      title: Association Between Node Variability and Strength
+      type:  Table
+      visible: (tableDiffVariability)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  edgesSensitivity
+      title: Edge Weights and Regularization Sensitivity
+      type:  Table
+      visible: (tableEdgesSensitivity)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  corrMatrixR
+      title: Zero-order correlation matrix (R)
+      type:  Table
+      visible: (tableCorrMatrixR)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+
+    - name:  partialCorrW
+      title: Partial correlation weight matrix (W)
+      type:  Table
+      visible: (tablePartialCorrW)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  precisionK
+      title: Precision matrix (K)
+      type:  Table
+      visible: (tablePrecisionK)
+      rows: 0
+      columns: []
+      clearWith:
+          - nodes
+          - measurementLevel
+          - missingMethod
+          - useNpn
+          - estimationMethod
+          - ebicGamma
+          - nLambda
+          - lambdaMinRatio
+          - theoreticalThreshold
+          - randomSeed
+
+    - name:  bootstrapNotice
+      title: ""
+      type:  Html
+      visible: false
+      clearWith: []
+
+    - name:  centralityStability
+      title: Centrality Stability
+      type:  Table
+      visible: (tableCentralityStability)
+      rows: 0
+      columns: []
+      clearWith: []
+
+    - name:  edgeAccuracy
+      title: Edge Accuracy
+      type:  Table
+      visible: (tableEdgeAccuracy)
+      rows: 0
+      columns: []
+      clearWith: []
+
+    - name:  pairwiseDifferences
+      title: Pairwise Differences
+      type:  Table
+      visible: (tablePairwiseDifferences)
+      rows: 0
+      columns: []
+      clearWith: []
+
+    - name:  bootstrapDetails
+      title: Bootstrap Details
+      type:  Table
+      visible: (tableBootstrapDetails)
+      rows: 0
+      columns: []
+      clearWith: []
+
+    # ==========================================================================
+    # 3. PLOTS (INDIVIDUALLY TOGGLED & INDEPENDENTLY CACHED)
+    # ==========================================================================
+
+    - name:  plots
+      title: Plots
+      type:  Group
+      items:
+          - name:  plotNetworkImg
+            title: Network Plot
+            type:  Image
+            visible: (plotNetwork)
+            width:  600
+            height: 450
+            renderFun: .plotNetwork
+            clearWith: []
+
+          - name:  plotDistributionsImg
+            title: Variable Distributions
+            type:  Image
+            visible: (plotDistributions)
+            width:  600
+            height: 450
+            renderFun: .plotDistributions
+            clearWith:
+                - nodes
+                - measurementLevel
+                - missingMethod
+                - useNpn
+
+          - name:  plotCentralityRawImg
+            title: Centrality Profiles (Raw Values)
+            type:  Image
+            visible: (plotCentralityRaw && (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness))
+            width:  600
+            height: 400
+            renderFun: .plotCentralityRaw
+            clearWith:
+                - nodes
+                - measurementLevel
+                - missingMethod
+                - useNpn
+                - estimationMethod
+                - ebicGamma
+                - nLambda
+                - lambdaMinRatio
+                - theoreticalThreshold
+                - randomSeed
+                - computeStrength
+                - computeExpectedInfluence
+                - computeCloseness
+                - computeBetweenness
+
+          - name:  plotCentralityZImg
+            title: Centrality Profiles (Standardized z-Scores)
+            type:  Image
+            visible: (plotCentralityZ && (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness))
+            width:  600
+            height: 400
+            renderFun: .plotCentralityZ
+            clearWith:
+                - nodes
+                - measurementLevel
+                - missingMethod
+                - useNpn
+                - estimationMethod
+                - ebicGamma
+                - nLambda
+                - lambdaMinRatio
+                - theoreticalThreshold
+                - randomSeed
+                - computeStrength
+                - computeExpectedInfluence
+                - computeCloseness
+                - computeBetweenness
+
+          - name:  bootstrapPlotNotice
+            title: ""
+            type:  Html
+            visible: false
+            clearWith: []
+
+          - name:  plotEdgeAccuracyImg
+            title: Edge Accuracy
+            type:  Image
+            visible: (plotEdgeAccuracy)
+            width:  600
+            height: 450
+            renderFun: .plotEdgeAccuracy
+            clearWith: []
+
+          - name:  plotEdgeDiffImg
+            title: Edge Difference Test
+            type:  Image
+            visible: (plotEdgeDiff)
+            width:  600
+            height: 450
+            renderFun: .plotEdgeDiff
+            clearWith: []
+
+          - name:  plotCentralityDiffImgs
+            title: Centrality Difference Test
+            type:  Array
+            visible: (plotCentralityDiff && (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness))
+            items: '(c("strength", "expectedInfluence", "closeness", "betweenness"))'
+            clearWith: []
+            template:
+                title:     $key
+                type:      Image
+                visible:   false
+                width:     600
+                height:    450
+                renderFun: .plotCentralityDiff
+                clearWith: []
+
+          - name:  plotStabilityImg
+            title: Centrality Stability
+            type:  Image
+            visible: (plotCentralityStability && (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness))
+            width:  600
+            height: 450
+            renderFun: .plotStability
+            clearWith: []
+...

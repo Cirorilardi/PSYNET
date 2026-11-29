@@ -1,0 +1,469 @@
+---
+name: psynet
+title: Psychometric Network Analysis
+menuGroup: PSYNET
+version: '0.21.33'
+jas: '1.2'
+weightsSupport: none
+
+description:
+    main: >-
+        Estimate a cross-sectional Gaussian graphical model for independent
+        observations with modular caching, selective tables and figures, and
+        optional bootstrap accuracy and stability.
+
+options:
+    - name: data
+      type: Data
+      description:
+          R: Data frame containing one row per independent observation.
+
+    # --- A. Data and Node Selection ---
+
+    - name: nodes
+      title: Network Nodes
+      type: Variables
+      suggested: [ordinal, continuous]
+      permitted: [numeric, factor]
+      rejectInf: true
+      description:
+          R: Select at least three distinct node variables in the desired order.
+
+    # --- B. Variable Type and Missing Data ---
+
+    - name: measurementLevel
+      title: "Variable Type"
+      type: List
+      options:
+        - { name: "ordinal", title: "Ordinal" }
+        - { name: "continuous", title: "Continuous" }
+      default: "ordinal"
+
+    - name: missingMethod
+      title: "Missing Data"
+      type: List
+      options:
+        - { name: "listwise", title: "Complete Cases (Listwise Deletion)" }
+        - { name: "fiml", title: "Two-Stage FIML" }
+      default: "listwise"
+
+    - name: useNpn
+      title: "Apply Rank-Based Normal Scores (NPN)"
+      type: Bool
+      default: false
+      description:
+          R: "Transforms each variable's ranks into normal scores before estimating Pearson correlations. Available for continuous variables with listwise deletion. The transformation is re-estimated within each bootstrap resample."
+
+    # --- C. Gaussian Graphical Model Estimation and Regularization ---
+
+    - name: estimationMethod
+      title: "Estimator"
+      type: List
+      options:
+        - { name: "lasso", title: "EBICglasso" }
+        - { name: "pcor", title: "Unregularized Partial Correlations" }
+        - { name: "ggmModSelect", title: "Stepwise Selection (ggmModSelect)" }
+      default: "lasso"
+
+    - name: ebicGamma
+      title: "EBIC Gamma"
+      type: Number
+      min: 0
+      max: 1
+      default: 0.5
+
+    - name: nLambda
+      title: "LASSO Grid Size"
+      type: Integer
+      min: 2
+      default: 100
+      description:
+          R: "Number of candidate lambda values along the regularization path; also used in the sensitivity analysis."
+
+    - name: lambdaMinRatio
+      title: "Minimum Lambda Ratio"
+      type: Number
+      min: 0
+      max: 1
+      default: 0.01
+      description:
+          R: "Strictly between zero and one. Also used in the sensitivity analysis."
+
+    - name: theoreticalThreshold
+      title: "Apply Theoretical Threshold to LASSO Fits"
+      type: Bool
+      default: false
+      description:
+          R: "Applies qgraph theoretical thresholding to precision matrices prior to lambda selection."
+
+    # --- D. Node Metrics and Predictability ---
+
+    - name: computeDegree
+      title: "Degree"
+      type: Bool
+      default: true
+
+    - name: computeNodeMeanWeight
+      title: "Node Mean Weight"
+      type: Bool
+      default: true
+
+    - name: computeStrength
+      title: "Strength"
+      type: Bool
+      default: true
+
+    - name: computeExpectedInfluence
+      title: "Expected Influence (1-step)"
+      type: Bool
+      default: false
+      description:
+          R: "One-step expected influence is the sum of the signed edge weights connected to each node. Its interpretation depends on the direction of variable scoring."
+
+    - name: computeCloseness
+      title: "Closeness"
+      type: Bool
+      default: false
+      description:
+          R: "Omitted when the observed network is disconnected."
+
+    - name: computeBetweenness
+      title: "Betweenness"
+      type: Bool
+      default: false
+
+    - name: computePredictability
+      title: "Apparent Predictability"
+      type: Bool
+      default: false
+      description:
+          R: "Apparent R-squared for continuous nodes; inapplicable for ordinal nodes."
+
+    # --- E. Bootstrap ---
+
+    - name: nBoot
+      title: "Resamples per Procedure"
+      type: String
+      default: ""
+      description:
+          R: "Positive integer number of resamples per bootstrap procedure. Existing results remain available when bootstrap execution is disabled."
+
+    - name: randomSeed
+      title: "Random Seed"
+      type: Integer
+      default: 1234
+
+    - name: runBootstrap
+      title: "Run Bootstrap: Accuracy and Stability"
+      type: Bool
+      default: false
+      description:
+          R: "Compute missing bootstrap results for the selected centrality metrics when a valid positive resample count is supplied. Disabling execution preserves saved results."
+
+    - name: nCore
+      title: "Processing Cores"
+      type: Integer
+      min: 1
+      default: 1
+      description:
+          R: "One core uses serial processing. Parallel execution uses one fewer worker than the requested core count. Saved results retain the settings used to compute them."
+
+    # --- F. Tables (Individual Selection) ---
+
+    - name: tableNetworkSummary
+      title: "Global Network Summary"
+      type: Bool
+      default: true
+
+    - name: tableOrdinalCoding
+      title: "Ordinal Category Coding"
+      type: Bool
+      default: false
+
+    - name: tableNodeDiagnostics
+      title: "Node Diagnostics"
+      type: Bool
+      default: false
+
+    - name: tableMardiaRaw
+      title: "Mardia's Test (Raw Scores)"
+      type: Bool
+      default: false
+
+    - name: tableMardiaNpn
+      title: "Mardia's Descriptive Moments (Normal Scores)"
+      type: Bool
+      default: false
+
+    - name: tableNodeMetrics
+      title: "Node Metrics"
+      type: Bool
+      default: false
+
+    - name: tableDiffVariability
+      title: "Association Between Node Variability and Strength"
+      type: Bool
+      default: false
+
+    - name: tableEdgesSensitivity
+      title: "Edge Weights and Regularization Sensitivity"
+      type: Bool
+      default: false
+
+    - name: tableCorrMatrixR
+      title: "Zero-order correlation matrix (R)"
+      type: Bool
+      default: false
+
+    - name: tablePartialCorrW
+      title: "Partial correlation weight matrix (W)"
+      type: Bool
+      default: false
+
+    - name: tablePrecisionK
+      title: "Precision matrix (K)"
+      type: Bool
+      default: false
+
+    - name: tableCentralityStability
+      title: "Centrality Stability"
+      type: Bool
+      default: false
+
+    - name: tableEdgeAccuracy
+      title: "Edge Accuracy"
+      type: Bool
+      default: false
+
+    - name: tablePairwiseDifferences
+      title: "Pairwise Differences"
+      type: Bool
+      default: false
+
+    - name: tableBootstrapDetails
+      title: "Bootstrap Details"
+      type: Bool
+      default: false
+
+    # --- G. Plots (Individual Selection) ---
+
+    - name: plotNetwork
+      title: "Network Plot"
+      type: Bool
+      default: true
+
+    - name: plotDistributions
+      title: "Variable Distributions"
+      type: Bool
+      default: false
+
+    - name: plotCentralityRaw
+      title: "Centrality Profiles (Raw Values)"
+      type: Bool
+      default: false
+
+    - name: plotCentralityZ
+      title: "Centrality Profiles (Standardized z-Scores)"
+      type: Bool
+      default: false
+
+    - name: plotEdgeAccuracy
+      title: "Edge Accuracy"
+      type: Bool
+      default: false
+
+    - name: plotEdgeDiff
+      title: "Edge Difference Test"
+      type: Bool
+      default: false
+
+    - name: plotCentralityDiff
+      title: "Centrality Difference Test"
+      type: Bool
+      default: false
+
+    - name: plotCentralityStability
+      title: "Centrality Stability"
+      type: Bool
+      default: false
+
+    # --- H. Network Plot Options ---
+
+    - name: netLayout
+      title: "Layout"
+      type: List
+      options:
+        - { name: "auto", title: "Automatic (Spring; Circle if Empty)" }
+        - { name: "spring", title: "Spring (Fruchterman-Reingold)" }
+        - { name: "circle", title: "Circle" }
+        - { name: "mds", title: "Classical MDS of 1 - |Weight|" }
+      default: "auto"
+
+    - name: netTheme
+      title: "Base Theme"
+      type: List
+      options:
+        - { name: "colorblind", title: "Colorblind" }
+        - { name: "classic", title: "Classic" }
+        - { name: "gray", title: "Grayscale" }
+        - { name: "Hollywood", title: "Hollywood" }
+        - { name: "Borkulo", title: "van Borkulo" }
+        - { name: "gimme", title: "GIMME" }
+        - { name: "TeamFortress", title: "Team Fortress" }
+        - { name: "Reddit", title: "Reddit" }
+        - { name: "Fried", title: "Fried" }
+      default: "colorblind"
+
+    - name: nodeLabelMode
+      title: "Node Labels"
+      type: List
+      options:
+        - { name: "names", title: "Variable Names" }
+        - { name: "numbered", title: "Numbered Nodes with Legend" }
+      default: "names"
+
+    - name: showPredictabilityRings
+      title: "Show Apparent Predictability as Rings"
+      type: Bool
+      default: true
+
+    - name: nodeShape
+      title: "Node Shape"
+      type: List
+      options:
+        - { name: "circle", title: "Circle" }
+        - { name: "square", title: "Square" }
+        - { name: "diamond", title: "Diamond" }
+        - { name: "triangle", title: "Triangle" }
+        - { name: "ellipse", title: "Ellipse" }
+      default: "circle"
+
+    - name: nodeSize
+      title: "Node Size"
+      type: Number
+      min: 2
+      max: 25
+      default: 7
+
+    - name: edgeSize
+      title: "Maximum Edge Width"
+      type: Number
+      min: 1
+      max: 30
+      default: 12
+
+    - name: showEdgeLabels
+      title: "Show Edge Weight Labels"
+      type: Bool
+      default: true
+
+    - name: edgeLabelCex
+      title: "Edge Label Size"
+      type: Number
+      min: 0.2
+      max: 3
+      default: 0.75
+
+    - name: labelCex
+      title: "Node Label Size"
+      type: Number
+      min: 0.3
+      max: 3
+      default: 1.0
+
+    - name: fadeEdges
+      title: "Fade Weak Edges"
+      type: Bool
+      default: true
+
+    - name: negDashed
+      title: "Draw Negative Edges with Dashed Lines"
+      type: Bool
+      default: false
+
+    - name: curvedEdges
+      title: "Draw Curved Edges"
+      type: Bool
+      default: false
+
+    - name: edgeMinimum
+      title: "Minimum Displayed Edge Weight (Absolute)"
+      type: Number
+      min: 0
+      max: 1
+      default: 0
+
+    - name: edgeCut
+      title: "Edge Width Transition (0 = qgraph Default)"
+      type: Number
+      min: 0
+      max: 1
+      default: 0
+
+    - name: edgeMaximum
+      title: "Maximum Weight Scale (0 = Automatic)"
+      type: Number
+      min: 0
+      max: 1
+      default: 0
+      description:
+          R: "Automatic uses the larger of 0.40 and the largest absolute fitted weight."
+
+    - name: customNetworkTitle
+      title: "Network Title"
+      type: String
+      default: ""
+
+    # --- I. Network Plot Colors ---
+
+    - name: nodeColors
+      title: "Node Colors"
+      type: Array
+      items: (nodes)
+      default:
+      template:
+          type: Group
+          elements:
+              - name: var
+                title: Variable
+                type: Variable
+              - name: color
+                title: Color
+                type: String
+                default: "theme"
+
+    - name: nodeColor
+      title: "Default Node Fill"
+      type: String
+      default: "theme"
+
+    - name: posEdgeColor
+      title: "Positive Edges"
+      type: String
+      default: "theme"
+
+    - name: negEdgeColor
+      title: "Negative Edges"
+      type: String
+      default: "theme"
+
+    - name: nodeBorderColor
+      title: "Node Border"
+      type: String
+      default: "theme"
+
+    - name: labelColor
+      title: "Node Labels"
+      type: String
+      default: "theme"
+
+    - name: pieColor
+      title: "Predictability Rings"
+      type: String
+      default: "theme"
+
+    - name: bgColor
+      title: "Background"
+      type: String
+      default: "theme"
+...

@@ -1,0 +1,293 @@
+name: psynet
+title: Psychometric Network Analysis
+jus: '3.0'
+stage: 0
+compilerMode: tame
+events:
+  update: './psynet::update'
+children:
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    permitted: [numeric, factor]
+    children:
+      - type: TargetLayoutBox
+        label: Network Nodes
+        children:
+          - type: VariablesListBox
+            name: nodes
+            isTarget: true
+            events:
+              change: './psynet::onChange_nodes'
+
+  - type: CollapseBox
+    label: "Data and Preprocessing"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: measurementLevel
+            enable: (measurementLevel:ordinal || (missingMethod:listwise && !useNpn))
+            events:
+              change: './psynet::onChange_preprocessing'
+          - type: ComboBox
+            name: missingMethod
+            enable: (missingMethod:fiml || (measurementLevel:continuous && !useNpn))
+            events:
+              change: './psynet::onChange_preprocessing'
+          - type: CheckBox
+            name: useNpn
+            enable: (useNpn || (measurementLevel:continuous && missingMethod:listwise))
+            events:
+              change: './psynet::onChange_preprocessing'
+          - type: Label
+            name: preprocessingHelp
+            label: ""
+            heading: false
+            margin: small
+
+  - type: CollapseBox
+    label: "Model Estimation and Regularization"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: ComboBox
+            name: estimationMethod
+          - type: TextBox
+            name: ebicGamma
+            format: number
+            enable: (estimationMethod:lasso || estimationMethod:ggmModSelect)
+          - type: TextBox
+            name: nLambda
+            format: number
+          - type: TextBox
+            name: lambdaMinRatio
+            format: number
+          - type: CheckBox
+            name: theoreticalThreshold
+
+  - type: CollapseBox
+    label: "Node Metrics"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: computeDegree
+          - type: CheckBox
+            name: computeNodeMeanWeight
+          - type: CheckBox
+            name: computeStrength
+          - type: CheckBox
+            name: computeExpectedInfluence
+          - type: CheckBox
+            name: computeCloseness
+          - type: CheckBox
+            name: computeBetweenness
+          - type: CheckBox
+            name: computePredictability
+            enable: (measurementLevel:continuous)
+
+  - type: CollapseBox
+    label: "Bootstrap"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: nBoot
+            format: string
+          - type: TextBox
+            name: randomSeed
+            format: number
+          - type: CheckBox
+            name: runBootstrap
+          - type: TextBox
+            name: nCore
+            format: number
+
+  - type: CollapseBox
+    label: "Tables"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: tableNetworkSummary
+          - type: CheckBox
+            name: tableOrdinalCoding
+            enable: (measurementLevel:ordinal)
+          - type: CheckBox
+            name: tableNodeDiagnostics
+          - type: CheckBox
+            name: tableMardiaRaw
+            enable: (measurementLevel:continuous)
+          - type: CheckBox
+            name: tableMardiaNpn
+            enable: (useNpn && measurementLevel:continuous && missingMethod:listwise)
+          - type: CheckBox
+            name: tableNodeMetrics
+          - type: CheckBox
+            name: tableDiffVariability
+          - type: CheckBox
+            name: tableEdgesSensitivity
+          - type: CheckBox
+            name: tableCorrMatrixR
+          - type: CheckBox
+            name: tablePartialCorrW
+          - type: CheckBox
+            name: tablePrecisionK
+          - type: Label
+            label: "Bootstrap Tables"
+            children:
+              - type: CheckBox
+                name: tableCentralityStability
+              - type: CheckBox
+                name: tableEdgeAccuracy
+              - type: CheckBox
+                name: tablePairwiseDifferences
+              - type: CheckBox
+                name: tableBootstrapDetails
+
+  - type: CollapseBox
+    label: "Plots"
+    collapsed: false
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: plotNetwork
+          - type: CheckBox
+            name: plotDistributions
+          - type: CheckBox
+            name: plotCentralityRaw
+            enable: (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness)
+          - type: CheckBox
+            name: plotCentralityZ
+            enable: (computeStrength || computeExpectedInfluence || computeCloseness || computeBetweenness)
+          - type: Label
+            label: "Bootstrap Plots"
+            children:
+              - type: CheckBox
+                name: plotEdgeAccuracy
+              - type: CheckBox
+                name: plotEdgeDiff
+              - type: CheckBox
+                name: plotCentralityDiff
+              - type: CheckBox
+                name: plotCentralityStability
+
+  - type: CollapseBox
+    label: "Network Plot Options"
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: TextBox
+            name: customNetworkTitle
+            format: string
+          - type: ComboBox
+            name: nodeLabelMode
+          - type: CheckBox
+            name: showPredictabilityRings
+            enable: (computePredictability && measurementLevel:continuous)
+          - type: ComboBox
+            name: netLayout
+          - type: ComboBox
+            name: netTheme
+          - type: ComboBox
+            name: nodeShape
+          - type: TextBox
+            name: nodeSize
+            format: number
+          - type: TextBox
+            name: edgeSize
+            format: number
+          - type: CheckBox
+            name: showEdgeLabels
+          - type: TextBox
+            name: edgeLabelCex
+            format: number
+            enable: (showEdgeLabels)
+          - type: TextBox
+            name: labelCex
+            format: number
+          - type: CheckBox
+            name: fadeEdges
+          - type: CheckBox
+            name: negDashed
+          - type: CheckBox
+            name: curvedEdges
+          - type: TextBox
+            name: edgeMinimum
+            format: number
+          - type: TextBox
+            name: edgeCut
+            format: number
+          - type: TextBox
+            name: edgeMaximum
+            format: number
+
+  - type: CollapseBox
+    label: "Network Colors"
+    collapsed: true
+    stretchFactor: 1
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: "Per-Variable Node Colors (#RRGGBB; theme = default)"
+            children:
+              - type: ListBox
+                name: nodeColors
+                showColumnHeaders: true
+                columns:
+                  - name: var
+                    label: Variable
+                    selectable: false
+                    template:
+                      type: VariableLabel
+                  - name: color
+                    label: Color (HEX)
+                    template:
+                      type: TextBox
+                      format: string
+          - type: TextBox
+            name: nodeColor
+            format: string
+          - type: TextBox
+            name: posEdgeColor
+            format: string
+          - type: TextBox
+            name: negEdgeColor
+            format: string
+          - type: TextBox
+            name: nodeBorderColor
+            format: string
+          - type: TextBox
+            name: labelColor
+            format: string
+          - type: TextBox
+            name: pieColor
+            format: string
+            enable: (computePredictability && showPredictabilityRings && measurementLevel:continuous)
+          - type: TextBox
+            name: bgColor
+            format: string

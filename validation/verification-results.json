@@ -1,0 +1,97 @@
+{
+  "version": "0.21.33",
+  "status": "PASS",
+  "scope": "Preprocessing help text and version metadata",
+  "verification_date": "2026-11-29",
+  "target_jamovi": "2.7.41",
+  "environment": {
+    "Node.js": "24.22.3",
+    "platform": "Linux x86-64"
+  },
+  "production_behavior_changes": [
+    "Three literal HTML line breaks replaced by spaces in preprocessing help"
+  ],
+  "source_text_replacements": 3,
+  "generated_bundle_text_replacements": 3,
+  "preprocessing_combinations": 8,
+  "handler_checks": 16,
+  "analytical_option_mutations": 0,
+  "unchanged_analytical_options": 69,
+  "official_compiler_generation_reproduced": true,
+  "compiler_commit": "deefb75c60befa610e2995603a5bf268ef20a484",
+  "generated_header_version_only": true,
+  "stage_version": "0.21.33",
+  "stage_r_version": "4.5.0-x64",
+  "numerical_engine_unchanged": true,
+  "bootstrap_controller_unchanged": true,
+  "centrality_and_other_graphics_unchanged": true,
+  "standalone_sources_unchanged": true,
+  "numerical_and_bootstrap_tests_rerun": false,
+  "graphics_regression_tests_rerun": false,
+  "windows_desktop_tested": false,
+  "windows_jmo_compiled": false,
+  "source_sha256": {
+    "R/00jmv.R": "0d62293efac993dec58a2cef633f6ff1888a088c3fc6014272101a34d6d62339",
+    "R/engine.R": "9e76d0124255ac224c04c2e4a8e4e1c559d3bd395b0144586e86ea2471089105",
+    "R/figures.R": "1158d430c315d4fe5f406c276e55cad5e6633e5d39ca9999c3f0a9321b7c4097",
+    "R/method-notes.R": "c89812ba6345f7d8a2a025b0405b070871cf15565c68b9cfb43446d7e3e882c9",
+    "R/psynet.b.R": "8ad139732ed9584505121f8bf9f794d281a724cdd0e5eadfb6d3ae7cda5b3215",
+    "R/table-state.R": "6eacdbbb6d7a1ee3594894eb60446b5584354b9256871470575fc98e3523926a",
+    "inst/standalone/PSYNET_functions.R": "82e5f0549002c9a19762f6bdf2c6deccdafda6197fad9286093dfc029c1d7d0b",
+    "inst/standalone/PSYNET_main.R": "ba6171f31381805ecde54e5264d177de6e08d151924eae1dd50b1e5e7d243742",
+    "jamovi/psynet.r.yaml": "91e2a0bf5eb355ce9dc71efcdb4f96f28ccd3984d07572f36302d0d1d68f2d4d",
+    "jamovi/psynet.u.yaml": "f8f14888996dead388d8dff39849c7f248c30b4b65143a846c4839ee7047c9f3",
+    "inst/psynet.css": "992374212edfb6647c078d5de47e85746558e0177f5ed8cc0bbbe9da049c82b8",
+    "tools/build-jamovi.R": "e11c097279d19c0d343d82689743266c988d31b86fb7a4745e40fb5eddb2a7e6"
+  },
+  "messages": [
+    {
+      "level": "continuous",
+      "missing": "listwise",
+      "npn": false,
+      "text": ""
+    },
+    {
+      "level": "continuous",
+      "missing": "listwise",
+      "npn": true,
+      "text": "Turn off NPN to change variable type or use two-stage FIML."
+    },
+    {
+      "level": "continuous",
+      "missing": "fiml",
+      "npn": false,
+      "text": "Select complete cases to change variable type or apply NPN."
+    },
+    {
+      "level": "continuous",
+      "missing": "fiml",
+      "npn": true,
+      "text": "Turn off NPN or select complete cases."
+    },
+    {
+      "level": "ordinal",
+      "missing": "listwise",
+      "npn": false,
+      "text": "FIML and NPN require continuous variables."
+    },
+    {
+      "level": "ordinal",
+      "missing": "listwise",
+      "npn": true,
+      "text": "Turn off NPN or select Continuous."
+    },
+    {
+      "level": "ordinal",
+      "missing": "fiml",
+      "npn": false,
+      "text": "Select complete cases or Continuous."
+    },
+    {
+      "level": "ordinal",
+      "missing": "fiml",
+      "npn": true,
+      "text": "For ordinal variables, select complete cases and turn off NPN."
+    }
+  ]
+}

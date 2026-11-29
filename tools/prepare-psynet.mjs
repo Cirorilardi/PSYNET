@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+import _ from 'underscore';
+import browserify from 'browserify';
+import compiler from './compiler.js';
+import uicompiler from './uicompiler.js';
+import sourcify from './sourcify.js';
+const root = path.resolve(process.argv[2]);
+const out = path.resolve(process.argv[3]);
+const resources = path.resolve(import.meta.dirname);
+const analysis = path.join(root,'jamovi','psynet.a.yaml');
+const results = path.join(root,'jamovi','psynet.r.yaml');
+const ui = path.join(root,'jamovi','psynet.u.yaml');
+const refs = yaml.load(fs.readFileSync(path.join(root,'jamovi','00refs.yaml'),'utf8')).refs;
+fs.mkdirSync(out,{recursive:true});
+compiler('PSYNET',analysis,results,path.join(resources,'header.template'),path.join(out,'psynet.h.R'),refs);
+fs.writeFileSync(path.join(out,'00jmv.R'),_.template(fs.readFileSync(path.join(resources,'pkg.template'),'utf8'))({refs,imports:{sourcify}}));
+// The Solid UI template requires the event handlers as a sibling module.
+const uiSource = path.join(out, 'ui-source');
+fs.mkdirSync(uiSource, { recursive: true });
+const handlers = path.join(root, 'jamovi', 'js', 'psynet.js');
+fs.copyFileSync(handlers, path.join(uiSource, 'psynet.js'));
+const src = path.join(uiSource, 'psynet.src.js');
+uicompiler(analysis, ui, handlers, 'psynet', path.join(resources, 'src.template'), src);
+const contents = await new Promise((resolve,reject)=>browserify(src,{standalone:'module'}).bundle((err,buf)=>err?reject(err):resolve(buf)));
+fs.writeFileSync(path.join(out,'psynet.js'),contents);
+console.log('Generated official Solid header, UI and package references');

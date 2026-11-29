@@ -1,0 +1,25 @@
+Package: PSYNET
+Type: Package
+Title: Psychometric Network Analysis
+Version: 0.21.33
+Date: 2026-11-29
+Authors@R: person("Ciro Rosario", "Ilardi", email = "cirorosario.ilardi@gmail.com",
+    role = c("aut", "cre"))
+Description: Cross-sectional psychometric network analysis in jamovi using
+    Gaussian graphical models, regularization sensitivity, node centrality,
+    apparent predictability, and bootstrap accuracy and stability.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports:
+    bootnet, digest, dplyr, ggplot2, graphics, grDevices, grid, igraph, jmvcore (>= 2.7.35),
+    lavaan, pbapply, qgraph, R6, stats, tools, utils, withr
+Suggests: readxl, writexl
+Collate:
+    '00jmv.R'
+    'engine.R'
+    'figures.R'
+    'table-state.R'
+    'method-notes.R'
+    'psynet.h.R'
+    'psynet.b.R'

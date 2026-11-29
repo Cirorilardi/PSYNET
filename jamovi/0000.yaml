@@ -1,0 +1,24 @@
+---
+title: PSYNET
+name: PSYNET
+version: 0.21.33
+jms: '1.0'
+authors:
+    - Ciro Rosario Ilardi
+maintainer: Ciro Rosario Ilardi
+date: '2026-11-27'
+type: R
+description: ''
+analyses:
+    - title: Psychometric Network Analysis
+      name: psynet
+      ns: PSYNET
+      menuGroup: PSYNET
+datasets:
+    - name: Simulated ordinal items
+      path: ordinal-example.csv
+      description: Seven five-category items from 240 simulated independent observations.
+      tags: [Psychometrics, Network analysis]
+minApp: 2.7.41
+usesNative: true
+...

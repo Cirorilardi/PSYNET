@@ -1,0 +1,23 @@
+jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="],
+jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="] + br,
+jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="] + br + jmv-annotation {
+    display: none;
+}
+
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-image,
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-table,
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-group,
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-array {
+    margin-inline-end: 0;
+}
+
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-group-container,
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-array-container {
+    margin-inline-start: 0;
+}
+
+#results:has(jmv-results-html[data-name="cHN5bmV0T3V0cHV0U3R5bGU="]) .jmv-results-table {
+    width: 600px;
+    max-width: 600px;
+    overflow-x: auto;
+}

@@ -1,0 +1,74 @@
+---
+refs:
+
+    borsboom2021:
+        type: article
+        author: Borsboom, D., et al.
+        year: 2021
+        title: Network analysis of multivariate data in psychological science
+        publisher: Nature Reviews Methods Primers
+        volume: 1
+        pages: '58'
+        url: https://doi.org/10.1038/s43586-021-00055-w
+
+    bringmann2019:
+        type: article
+        author: Bringmann, L. F., et al.
+        year: 2019
+        title: What do centrality measures measure in psychological networks?
+        publisher: Journal of Abnormal Psychology
+        volume: 128
+        issue: 8
+        pages: 892-903
+        url: https://doi.org/10.1037/abn0000446
+
+    burger2023:
+        type: article
+        author: Burger, J., et al.
+        year: 2023
+        title: Reporting standards for psychological network analyses in cross-sectional data
+        publisher: Psychological Methods
+        volume: 28
+        issue: 4
+        pages: 806-824
+        url: https://doi.org/10.1037/met0000471
+
+    epskamp2018:
+        type: article
+        author: Epskamp, S., Borsboom, D., & Fried, E. I.
+        year: 2018
+        title: 'Estimating psychological networks and their accuracy: A tutorial paper'
+        publisher: Behavior Research Methods
+        volume: 50
+        pages: 195-212
+        url: https://doi.org/10.3758/s13428-017-0862-1
+
+    haslbeck2018:
+        type: article
+        author: Haslbeck, J. M. B., & Waldorp, L. J.
+        year: 2018
+        title: How well do network models predict observations? On the importance of predictability in network models
+        publisher: Behavior Research Methods
+        volume: 50
+        pages: 853-861
+        url: https://doi.org/10.3758/s13428-017-0910-x
+
+    tosi2026:
+        type: article
+        author: Tosi, G., & Romano, D.
+        year: 2026
+        title: 'Estimating and interpreting psychometric networks in neuropsychology: A tutorial with conceptual extensions'
+        publisher: Journal of Neuropsychology
+        url: https://doi.org/10.1111/jnp.70076
+
+    williams2020:
+        type: article
+        author: Williams, D. R., & Rast, P.
+        year: 2020
+        title: 'Back to the basics: Rethinking partial correlation network methodology'
+        publisher: British Journal of Mathematical and Statistical Psychology
+        volume: 73
+        issue: 2
+        pages: 187-212
+        url: https://doi.org/10.1111/bmsp.12173
+...
