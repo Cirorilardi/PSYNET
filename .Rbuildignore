@@ -1,0 +1,10 @@
+^jamovi$
+^build$
+^dist$
+^temp$
+^tools$
+^validation$
+^README\.md$
+^.*\.jmo$
+^\.git.*
+^data$

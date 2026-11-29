@@ -1,0 +1,25 @@
+# R and RStudio sessions
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+Rplots.pdf
+
+# Build and check output
+/build/
+/dist/
+/temp/
+node_modules/
+*.jmo
+*.Rcheck/
+/PSYNET_*.tar.gz
+/PSYNET_*.zip
+
+# Standalone analysis output
+Network_Analysis_*/
+
+# Desktop files
+.DS_Store
+Thumbs.db
+desktop.ini
