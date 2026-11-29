@@ -5,7 +5,7 @@ version: 0.21.33
 jms: '1.0'
 authors:
     - Ciro Rosario Ilardi
-maintainer: Ciro Rosario Ilardi
+maintainer: Ciro Rosario Ilardi <cirorosario.ilardi@gmail.com>
 date: '2026-11-27'
 type: R
 description: ''
