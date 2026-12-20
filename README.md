@@ -60,10 +60,8 @@ Choose **EBICglasso** (default), **unregularized partial correlations**, or **st
 | **Global Network Summary** | Cases analysed and excluded, possible and retained edges, positive and negative weights, density, sparsity, connected components, and estimation diagnostics. |
 | **Zero-Order Correlation Matrix (R)** · **Partial Correlation Weight Matrix (W)** · **Precision Matrix (K)** | **R** gives marginal correlations. **W** gives the fitted partial correlations drawn as edges, with zeros on the diagonal. **K** is the fitted precision matrix from which **W** is derived. |
 | **Edge Weights and Regularization Sensitivity** | For any selected estimator, compare each fitted edge with its zero-order correlation, its unregularized partial correlation, and EBICglasso weights at γ = 0, .25, and .50. A flag identifies opposite signs for the marginal correlation and fitted edge. |
-| **Node Metrics** | Degree counts neighbours. Node mean weight averages the absolute weights of retained connections. Strength sums absolute weights and one-step expected influence sums signed weights. Options include betweenness, closeness for connected networks, and apparent node predictability (R²) for continuous scores. |
+| **Node Metrics** | Degree counts neighbours. Node mean weight averages the absolute weights of retained connections. Strength sums absolute weights and one-step expected influence sums signed weights. Options include betweenness, closeness for connected networks, and apparent node predictability (R²) for continuous scores. Apparent R² describes how well a continuous node is predicted by its neighbours in the fitted network. With NPN it refers to normal scores. With incomplete-data FIML it is calculated from the estimated covariance matrix. |
 | **Association Between Node Variability and Strength** | Pearson and Spearman correlations across nodes between raw-score standard deviation and strength. This descriptive comparison depends on score units and coding. |
-
-Read the three default metrics together: the same strength can reflect many weak edges or a few strong ones. Apparent R² describes how well a continuous node is predicted by its neighbours in the fitted network. With NPN it refers to normal scores. With incomplete-data FIML it is calculated from the estimated covariance matrix.
 
 ### Bootstrap results
 
