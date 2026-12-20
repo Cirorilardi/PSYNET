@@ -5,8 +5,10 @@ version: 1.8.8
 jas: '1.2'
 weightsSupport: none
 description:
-    main: Estimate a cross-sectional Gaussian graphical model for independent observations with modular
-        caching, selective tables and figures, and optional bootstrap accuracy and stability.
+    main: Estimate and visualize cross-sectional Gaussian graphical models for ordinal or continuous
+    variables. Explore network structure, node centrality, and the sensitivity of edge weights to
+    regularization. These analyses are complemented with bootstrap assessments of edge-weight accuracy
+    and centrality stability.
 options:
 -   name: data
     type: Data
