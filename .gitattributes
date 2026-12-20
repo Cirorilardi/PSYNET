@@ -1,0 +1,3 @@
+# Preserve the exact bytes used by the historical SHA-256 checks.
+tests/testthat/fixtures/oracle-0.21.33/PSYNET_functions.R -text
+tests/testthat/fixtures/oracle-0.21.33/PSYNET_main.R -text
