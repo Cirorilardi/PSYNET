@@ -1,0 +1,1032 @@
+name: psynet
+title: Psychometric Network Analysis
+jrs: '1.1'
+refs:
+- borsboom2021
+- bringmann2019
+- burger2023
+- epskamp2018
+- haslbeck2018
+- tosi2026
+- williams2020
+items:
+-   name: coreState
+    title: Core GGM State
+    type: Preformatted
+    visible: false
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: metricsState
+    title: Node Metrics State
+    type: Preformatted
+    visible: false
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+    - computeDegree
+    - computeNodeMeanWeight
+    - computeStrength
+    - computeExpectedInfluence
+    - computeCloseness
+    - computeBetweenness
+    - computePredictability
+-   name: bootEdgeState
+    title: Nonparametric Bootstrap State
+    type: Preformatted
+    visible: false
+    clearWith: []
+-   name: bootCaseState
+    title: Case-Dropping Bootstrap State
+    type: Preformatted
+    visible: false
+    clearWith: []
+-   name: bootDisplayState
+    title: Bootstrap Display State
+    type: Preformatted
+    visible: false
+    clearWith: []
+-   name: networkStyleState
+    title: Network Appearance State
+    type: Preformatted
+    visible: false
+    clearWith: []
+-   name: emptyState
+    title: ''
+    type: Html
+    visible: false
+    clearWith: []
+-   name: statusNotice
+    title: ''
+    type: Group
+    visible: false
+    clearWith: []
+    items: []
+-   name: codingTable
+    title: Ordinal Category Coding
+    type: Table
+    visible: (tableOrdinalCoding && measurementLevel:ordinal)
+    rows: 0
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    -   name: Label
+        title: Label
+        type: text
+    -   name: Code
+        title: Code
+        type: number
+    -   name: Source
+        title: Source
+        type: text
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+-   name: networkSummary
+    title: Global Network Summary
+    type: Table
+    visible: (tableNetworkSummary)
+    rows: 1
+    columns:
+    -   name: section[N Input]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[N Input]
+        title: Metric
+        type: text
+    -   name: value[N Input]
+        title: Value
+        type: integer
+    -   name: section[N Analyzed]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[N Analyzed]
+        title: Metric
+        type: text
+    -   name: value[N Analyzed]
+        title: Value
+        type: integer
+    -   name: section[N Excluded]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[N Excluded]
+        title: Metric
+        type: text
+    -   name: value[N Excluded]
+        title: Value
+        type: integer
+    -   name: section[Percent Excluded (%)]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Percent Excluded (%)]
+        title: Metric
+        type: text
+    -   name: value[Percent Excluded (%)]
+        title: Value
+        type: number
+    -   name: section[Measurement Level]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Measurement Level]
+        title: Metric
+        type: text
+    -   name: value[Measurement Level]
+        title: Value
+        type: text
+    -   name: section[Missing Data Method]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Missing Data Method]
+        title: Metric
+        type: text
+    -   name: value[Missing Data Method]
+        title: Value
+        type: text
+    -   name: section[NPN Transformation]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[NPN Transformation]
+        title: Metric
+        type: text
+    -   name: value[NPN Transformation]
+        title: Value
+        type: text
+    -   name: section[Nodes]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Nodes]
+        title: Metric
+        type: text
+    -   name: value[Nodes]
+        title: Value
+        type: integer
+    -   name: section[Possible Edges]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Possible Edges]
+        title: Metric
+        type: text
+    -   name: value[Possible Edges]
+        title: Value
+        type: integer
+    -   name: section[Nonzero Edges]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Nonzero Edges]
+        title: Metric
+        type: text
+    -   name: value[Nonzero Edges]
+        title: Value
+        type: integer
+    -   name: section[Positive Edges]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Positive Edges]
+        title: Metric
+        type: text
+    -   name: value[Positive Edges]
+        title: Value
+        type: integer
+    -   name: section[Negative Edges]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Negative Edges]
+        title: Metric
+        type: text
+    -   name: value[Negative Edges]
+        title: Value
+        type: integer
+    -   name: section[Density]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Density]
+        title: Metric
+        type: text
+    -   name: value[Density]
+        title: Value
+        type: number
+    -   name: section[Sparsity]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Sparsity]
+        title: Metric
+        type: text
+    -   name: value[Sparsity]
+        title: Value
+        type: number
+    -   name: section[Mean Signed Weight]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Mean Signed Weight]
+        title: Metric
+        type: text
+    -   name: value[Mean Signed Weight]
+        title: Value
+        type: number
+    -   name: section[Global Mean Weight]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Global Mean Weight]
+        title: Metric
+        type: text
+    -   name: value[Global Mean Weight]
+        title: Value
+        type: number
+    -   name: section[Mean Active Weight]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Mean Active Weight]
+        title: Metric
+        type: text
+    -   name: value[Mean Active Weight]
+        title: Value
+        type: number
+    -   name: section[Min Active Edge]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Min Active Edge]
+        title: Metric
+        type: text
+    -   name: value[Min Active Edge]
+        title: Value
+        type: number
+    -   name: section[Max Active Edge]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Max Active Edge]
+        title: Metric
+        type: text
+    -   name: value[Max Active Edge]
+        title: Value
+        type: number
+    -   name: section[Connected Components]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Connected Components]
+        title: Metric
+        type: text
+    -   name: value[Connected Components]
+        title: Value
+        type: integer
+    -   name: section[Network Connectivity]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Network Connectivity]
+        title: Metric
+        type: text
+    -   name: value[Network Connectivity]
+        title: Value
+        type: text
+    -   name: section[Estimator]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Estimator]
+        title: Metric
+        type: text
+    -   name: value[Estimator]
+        title: Value
+        type: text
+    -   name: section[EBIC Gamma]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[EBIC Gamma]
+        title: Metric
+        type: text
+    -   name: value[EBIC Gamma]
+        title: Value
+        type: number
+    -   name: section[Lambda Selected]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Lambda Selected]
+        title: Metric
+        type: text
+    -   name: value[Lambda Selected]
+        title: Value
+        type: number
+    -   name: section[Lambda Ratio]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Lambda Ratio]
+        title: Metric
+        type: text
+    -   name: value[Lambda Ratio]
+        title: Value
+        type: number
+    -   name: section[LASSO Theoretical Threshold]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[LASSO Theoretical Threshold]
+        title: Metric
+        type: text
+    -   name: value[LASSO Theoretical Threshold]
+        title: Value
+        type: text
+    -   name: section[Selected Lambda Position]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Selected Lambda Position]
+        title: Metric
+        type: text
+    -   name: value[Selected Lambda Position]
+        title: Value
+        type: text
+    -   name: section[Min Eigenvalue (R)]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[Min Eigenvalue (R)]
+        title: Metric
+        type: text
+    -   name: value[Min Eigenvalue (R)]
+        title: Value
+        type: number
+    -   name: section[EBIC Value]
+        title: Section
+        type: text
+        combineBelow: true
+    -   name: metric[EBIC Value]
+        title: Metric
+        type: text
+    -   name: value[EBIC Value]
+        title: Value
+        type: number
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: nodeDiagnostics
+    title: Node Diagnostics
+    type: Table
+    visible: (tableNodeDiagnostics)
+    rows: (nodes)
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    -   name: N_Observed
+        title: N
+        type: integer
+    -   name: N_Missing_Input
+        title: Missing Values
+        type: integer
+    -   name: Distinct_Values
+        title: Distinct Values
+        type: integer
+    -   name: Mean_Raw
+        title: Mean
+        type: number
+    -   name: SD_Raw
+        title: SD
+        type: number
+    -   name: Median_Raw
+        title: Median
+        type: number
+    -   name: IQR_Raw
+        title: IQR
+        type: number
+    -   name: Min_Raw
+        title: Min
+        type: number
+    -   name: Max_Raw
+        title: Max
+        type: number
+    -   name: Skewness_Raw
+        title: Skewness
+        type: number
+    -   name: Excess_Kurtosis_Raw
+        title: Kurtosis
+        type: number
+    -   name: Shapiro_p_Raw
+        title: Shapiro–Wilk (p-value)
+        type: number
+        format: zto,pvalue
+        visible: (measurementLevel:continuous)
+    -   name: Skewness_NPN
+        title: Skewness (NPN)
+        type: number
+        visible: (measurementLevel:continuous && useNpn)
+    -   name: Excess_Kurtosis_NPN
+        title: Kurtosis (NPN)
+        type: number
+        visible: (measurementLevel:continuous && useNpn)
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+-   name: mardiaRaw
+    title: Mardia's Test (Raw Scores)
+    type: Table
+    visible: (tableMardiaRaw && measurementLevel:continuous)
+    rows: 0
+    columns:
+    -   name: N_Complete
+        title: N
+        type: integer
+    -   name: Mardia_Skew
+        title: Mardia Skewness
+        type: number
+    -   name: Chi2_Skew
+        title: χ² (Skewness)
+        type: number
+    -   name: df
+        title: df
+        type: integer
+    -   name: p_Skew
+        title: p (Skewness)
+        type: number
+        format: zto,pvalue
+    -   name: Mardia_Kurt
+        title: Mardia Kurtosis
+        type: number
+    -   name: Z_Kurt
+        title: z (Kurtosis)
+        type: number
+    -   name: p_Kurt
+        title: p (Kurtosis)
+        type: number
+        format: zto,pvalue
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+-   name: mardiaNpn
+    title: Mardia's Descriptive Moments (Normal Scores)
+    type: Table
+    visible: (tableMardiaNpn && useNpn && measurementLevel:continuous)
+    rows: 0
+    columns:
+    -   name: N_Complete
+        title: N
+        type: integer
+    -   name: Mardia_Skew
+        title: Mardia Skewness
+        type: number
+    -   name: Mardia_Kurt
+        title: Mardia Kurtosis
+        type: number
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+-   name: nodeMetrics
+    title: Node Metrics
+    type: Table
+    refs: [bringmann2019]
+    visible: (tableNodeMetrics)
+    rows: (nodes)
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+    - computeDegree
+    - computeNodeMeanWeight
+    - computeStrength
+    - computeExpectedInfluence
+    - computeCloseness
+    - computeBetweenness
+    - computePredictability
+-   name: diffVariability
+    title: Association Between Node Variability and Strength
+    type: Table
+    visible: (tableDiffVariability)
+    rows: 0
+    columns:
+    -   name: N_Nodes
+        title: Nodes
+        type: integer
+    -   name: Pearson_r_SD_Str
+        title: Pearson's r (SD, Strength)
+        type: number
+    -   name: Spearman_rho
+        title: Spearman's ρ (SD, Strength)
+        type: number
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: edgesSensitivity
+    title: Edge Weights and Regularization Sensitivity
+    type: Table
+    refs: [qgraph2012, foygel2010, friedman2008]
+    visible: (tableEdgesSensitivity)
+    rows: 0
+    columns:
+    -   name: Node_1
+        title: Node 1
+        type: text
+    -   name: Node_2
+        title: Node 2
+        type: text
+    -   name: Cor_Zero_R
+        title: Zero-Order r
+        type: number
+    -   name: Edge_Weight_W
+        title: Edge Weight (W)
+        type: number
+    -   name: Sign_Reversal
+        title: Sign Reversal
+        type: text
+    -   name: LASSO_gamma_0
+        title: LASSO (γ = 0)
+        type: number
+    -   name: LASSO_gamma_0.25
+        title: LASSO (γ = 0.25)
+        type: number
+    -   name: LASSO_gamma_0.5
+        title: LASSO (γ = 0.50)
+        type: number
+    -   name: Unregularized_Partial_Correlation
+        title: Unregularized Partial r
+        type: number
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: corrMatrixR
+    title: Zero-Order Correlation Matrix (R)
+    type: Table
+    visible: (tableCorrMatrixR)
+    rows: (as.list(seq_along(nodes)))
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+-   name: partialCorrW
+    title: Partial Correlation Weight Matrix (W)
+    type: Table
+    visible: (tablePartialCorrW)
+    rows: (as.list(seq_along(nodes)))
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: precisionK
+    title: Precision Matrix (K)
+    type: Table
+    visible: (tablePrecisionK)
+    rows: (as.list(seq_along(nodes)))
+    columns:
+    -   name: Node
+        title: Node
+        type: text
+    clearWith:
+    - nodes
+    - measurementLevel
+    - missingMethod
+    - useNpn
+    - estimationMethod
+    - ebicGamma
+    - nLambda
+    - lambdaMinRatio
+    - theoreticalThreshold
+    - randomSeed
+-   name: bootstrapNotice
+    title: ''
+    type: Group
+    visible: false
+    clearWith: []
+    items: []
+-   name: centralityStability
+    title: Centrality Stability
+    type: Table
+    refs: [epskamp2018]
+    visible: (tableCentralityStability)
+    rows: 0
+    columns:
+    -   name: Metric
+        title: Metric
+        type: text
+    -   name: CS_cor070
+        title: CS (cor = 0.70)
+        type: number
+    -   name: Max_Grid_Drop
+        title: Max Tested Drop
+        type: number
+    -   name: At_Grid_Limit
+        title: CS Position
+        type: text
+    clearWith: []
+-   name: edgeAccuracy
+    title: Edge Accuracy
+    type: Table
+    refs: [epskamp2018]
+    visible: (tableEdgeAccuracy)
+    rows: 0
+    columns:
+    -   name: Node_1
+        title: Node 1
+        type: text
+    -   name: Node_2
+        title: Node 2
+        type: text
+    -   name: Estimate
+        title: Sample
+        type: number
+    -   name: Bootstrap_Mean
+        title: Boot Mean
+        type: number
+    -   name: SD_Boot
+        title: Boot SD
+        type: number
+    -   name: CI95_Lower
+        title: Lower
+        type: number
+        superTitle: 95% CI
+    -   name: CI95_Upper
+        title: Upper
+        type: number
+        superTitle: 95% CI
+    -   name: Prop_Zero_Bootnet
+        title: Prop. Zero
+        type: number
+    clearWith: []
+-   name: pairwiseDifferences
+    title: Pairwise Differences
+    type: Table
+    refs: [epskamp2018]
+    visible: (tablePairwiseDifferences)
+    rows: 0
+    columns:
+    -   name: Metric
+        title: Metric
+        type: text
+    -   name: Item_A
+        title: Item A
+        type: text
+    -   name: Item_B
+        title: Item B
+        type: text
+    -   name: Difference_A_minus_B
+        title: Diff. (A − B)
+        type: number
+    -   name: CI95_Lower
+        title: Lower
+        type: number
+        superTitle: 95% CI
+    -   name: CI95_Upper
+        title: Upper
+        type: number
+        superTitle: 95% CI
+    -   name: CI_Excludes_Zero
+        title: Significant
+        type: text
+    clearWith: []
+-   name: bootstrapDetails
+    title: Bootstrap Details
+    type: Table
+    refs: [epskamp2018]
+    visible: (tableBootstrapDetails)
+    rows: 0
+    columns:
+    -   name: Procedure
+        title: Procedure
+        type: text
+    -   name: Batch
+        title: Batch
+        type: integer
+    -   name: Detail
+        title: Detail
+        type: text
+    -   name: Value
+        title: Value
+        type: text
+    clearWith: []
+-   name: plots
+    title: Plots
+    type: Group
+    items:
+    -   name: plotNetworkImg
+        title: Network Plot
+        type: Image
+        refs: [qgraph2012]
+        visible: (plotNetwork)
+        width: 600
+        height: 450
+        renderFun: .plotNetwork
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computePredictability
+        - showPredictabilityRings
+        - netLayout
+        - netTheme
+        - nodeLabelMode
+        - nodeColors
+        - nodeColor
+        - posEdgeColor
+        - negEdgeColor
+        - nodeBorderColor
+        - labelColor
+        - pieColor
+        - bgColor
+        - nodeShape
+        - nodeSize
+        - edgeSize
+        - showEdgeLabels
+        - edgeLabelCex
+        - labelCex
+        - fadeEdges
+        - negDashed
+        - curvedEdges
+        - edgeMinimum
+        - edgeCut
+        - edgeMaximum
+        - customNetworkTitle
+    -   name: plotDistributionsImg
+        title: Variable Distributions
+        type: Image
+        visible: (plotDistributions)
+        width: 600
+        height: 450
+        renderFun: .plotDistributions
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        requiresData: true
+    -   name: plotCentralityRawImg
+        title: Centrality Profiles (Raw Values)
+        type: Image
+        visible: (plotCentralityRaw && (computeStrength || computeExpectedInfluence || computeCloseness
+            || computeBetweenness))
+        width: 600
+        height: 400
+        renderFun: .plotCentralityRaw
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+    -   name: plotCentralityZImg
+        title: Centrality Profiles (Standardized z-Scores)
+        type: Image
+        visible: (plotCentralityZ && (computeStrength || computeExpectedInfluence || computeCloseness
+            || computeBetweenness))
+        width: 600
+        height: 400
+        renderFun: .plotCentralityZ
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+    -   name: plotEdgeAccuracyImg
+        title: Edge Accuracy
+        type: Image
+        refs: [epskamp2018]
+        visible: (plotEdgeAccuracy)
+        width: 600
+        height: 450
+        renderFun: .plotEdgeAccuracy
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+        - nBoot
+        - runBootstrap
+    -   name: plotEdgeDiffImg
+        title: Edge Difference Test
+        type: Image
+        refs: [epskamp2018]
+        visible: (plotEdgeDiff)
+        width: 600
+        height: 450
+        renderFun: .plotEdgeDiff
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeDegree
+        - computeNodeMeanWeight
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+        - computePredictability
+        - nBoot
+        - runBootstrap
+    -   name: plotCentralityDiffImgs
+        title: Centrality Difference Test
+        type: Array
+        visible: (plotCentralityDiff && (computeStrength || computeExpectedInfluence || computeCloseness
+            || computeBetweenness))
+        items: (c("strength", "expectedInfluence", "closeness", "betweenness"))
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeDegree
+        - computeNodeMeanWeight
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+        - computePredictability
+        - nBoot
+        - runBootstrap
+        template:
+            title: $key
+            type: Image
+            visible: false
+            width: 600
+            height: 450
+            renderFun: .plotCentralityDiff
+            clearWith:
+            - nodes
+            - measurementLevel
+            - missingMethod
+            - useNpn
+            - estimationMethod
+            - ebicGamma
+            - nLambda
+            - lambdaMinRatio
+            - theoreticalThreshold
+            - randomSeed
+            - computeDegree
+            - computeNodeMeanWeight
+            - computeStrength
+            - computeExpectedInfluence
+            - computeCloseness
+            - computeBetweenness
+            - computePredictability
+            - nBoot
+            - runBootstrap
+    -   name: plotStabilityImg
+        title: Centrality Stability
+        type: Image
+        refs: [epskamp2018]
+        visible: (plotCentralityStability && (computeStrength || computeExpectedInfluence || computeCloseness
+            || computeBetweenness))
+        width: 600
+        height: 450
+        renderFun: .plotStability
+        clearWith:
+        - nodes
+        - measurementLevel
+        - missingMethod
+        - useNpn
+        - estimationMethod
+        - ebicGamma
+        - nLambda
+        - lambdaMinRatio
+        - theoreticalThreshold
+        - randomSeed
+        - computeDegree
+        - computeNodeMeanWeight
+        - computeStrength
+        - computeExpectedInfluence
+        - computeCloseness
+        - computeBetweenness
+        - computePredictability
+        - nBoot
+        - runBootstrap

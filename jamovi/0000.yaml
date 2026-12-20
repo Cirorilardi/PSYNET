@@ -1,0 +1,28 @@
+title: PSYNET
+name: PSYNET
+version: 1.8.8
+jms: '1.0'
+authors:
+- Ciro Rosario Ilardi
+maintainer: Ciro Rosario Ilardi <cirorosario.ilardi@gmail.com>
+date: '2026-12-02'
+type: R
+description: Estimate and visualize cross-sectional Gaussian graphical models for ordinal or continuous
+    variables. Explore network structure, node centrality, and the sensitivity of edge weights to
+    regularization. These analyses are complemented with bootstrap assessments of edge-weight accuracy
+    and centrality stability.
+analyses:
+-   title: Psychometric Network Analysis
+    name: psynet
+    ns: PSYNET
+    menuGroup: PSYNET
+    menuTitle: Psychometric Network Analysis
+datasets:
+-   name: Simulated ordinal items
+    path: ordinal-example.csv
+    description: Seven five-category items from 240 simulated independent observations.
+    tags:
+    - Psychometrics
+    - Network analysis
+minApp: 2.7.41
+usesNative: true

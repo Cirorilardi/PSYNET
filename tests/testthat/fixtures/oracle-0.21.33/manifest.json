@@ -1,0 +1,16 @@
+{
+  "package": "PSYNET",
+  "version": "0.21.33",
+  "archive_sha256": "bc2e62195d10cd15188edd1cad86366e9475781530f5dbebb0bfc22a20b49400",
+  "purpose": "Historical numerical reference, independent of the installed package",
+  "files": {
+    "PSYNET_main.R": {
+      "source": "inst/standalone/PSYNET_main.R",
+      "sha256": "ba6171f31381805ecde54e5264d177de6e08d151924eae1dd50b1e5e7d243742"
+    },
+    "PSYNET_functions.R": {
+      "source": "inst/standalone/PSYNET_functions.R",
+      "sha256": "82e5f0549002c9a19762f6bdf2c6deccdafda6197fad9286093dfc029c1d7d0b"
+    }
+  }
+}
