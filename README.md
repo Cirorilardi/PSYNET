@@ -8,7 +8,7 @@ PSYNET estimates an undirected, cross-sectional **Gaussian graphical model** fro
 
 ## Install on Windows
 
-**With a compiled module**, open **jamovi Solid 2.7.41 (Windows x64)**. Choose **Modules (+) → jamovi library → Side-load** and select `PSYNET_1.8.8_Windows_x64_Solid_2.7.41.jmo`.
+**With a compiled module**, open **jamovi Solid 2.7.41 (Windows x64)**. Choose **Modules (+) → jamovi library → Side-load** and select the .jmo file.
 
 <details>
 <summary><strong>Build from the GitHub source</strong></summary>
