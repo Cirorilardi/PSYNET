@@ -74,8 +74,6 @@ The **nonparametric bootstrap** samples participants with replacement to assess 
 | **Centrality Stability** | The CS-coefficient gives the largest tested fraction of cases that can be dropped while more than 95% of evaluable subsample profiles correlate above .70 with the full-sample profile. The table also reports whether the tested ceiling was reached. |
 | **Bootstrap Details** | Requested and completed resamples, usable estimates and contrasts, seed, processing settings, and package versions. For the CS-coefficient, check how many subsamples yielded a valid correlation at the relevant drop level. |
 
-With dense networks, the full pairwise edge table can exceed the 4 MiB message limit in Solid 2.7.41. For example, 25 fully connected nodes yield 44,850 comparisons. If the results pane cannot display the table, deselect **Pairwise differences** under **Tables → Bootstrap Tables**. The bootstrap stays in the analysis. The standalone workbook exports the complete table.
-
 ## Plots
 
 | Plot | How to read it |
