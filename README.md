@@ -30,7 +30,7 @@ PSYNET estimates an undirected, cross-sectional **Gaussian graphical model** fro
 1. Open **Simulated ordinal items** in the jamovi Data Library or use the [example CSV](data/ordinal-example.csv). It contains seven five-category items from 240 simulated participants.
 2. Choose **Analyses → PSYNET → Psychometric Network Analysis**. Move `item1` through `item7` into **Network nodes** and keep the ordinal defaults.
 3. The **Global Network Summary** and **Network Plot** appear first. The model retains **19 of 21 possible edges**. Select **Tables → Node metrics** to see that `item1` has the highest strength (**0.872**).
-4. Select the centrality measures of interest. Keep the default `1000` in **Bootstrap → Resamples per procedure**, enable **Run bootstrap: accuracy and stability**, and choose your tables and plots. Changing their visibility or styling reuses compatible bootstrap results. Adding a new centrality measure may require further resampling.
+4. Select the centrality measures of interest. Keep the default `1000` in **Bootstrap → Resamples per procedure**, enable **Run bootstrap: accuracy and stability**, and choose your tables and plots. Changing their visibility or styling reuses compatible bootstrap results. Adding a new centrality measure requires further resampling.
 
 ## Data and models
 
