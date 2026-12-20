@@ -5,9 +5,9 @@ Version: 1.8.8
 Date: 2026-12-02
 Authors@R: person("Ciro Rosario", "Ilardi", email = "cirorosario.ilardi@gmail.com",
     role = c("aut", "cre"))
-Description: Cross-sectional psychometric network analysis in jamovi using
-    Gaussian graphical models, regularization sensitivity, node centrality,
-    apparent predictability, and bootstrap accuracy and stability.
+Description: Estimate and visualize cross-sectional Gaussian graphical models for ordinal or continuous variables. 
+    Explore network structure, node centrality, and the sensitivity of edge weights to regularization. 
+    These analyses are complemented with bootstrap assessments of edge-weight accuracy and centrality stability.
 License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 4.1)
