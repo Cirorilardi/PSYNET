@@ -91,40 +91,11 @@ The **nonparametric bootstrap** samples participants with replacement to assess 
 - **Nodes and colors.** Choose a theme, node size and shape, and per-variable fills. Set border, label, ring, and background colors using R color names or hex codes. For continuous networks, display apparent R² as rings on circular or square nodes.
 - **Edges.** Set colors by sign, show weight labels, curve edges, dash negative edges, or fade weak ones. Adjust maximum width, the width transition, the weight scale, and the minimum absolute weight displayed. Raising this display minimum can hide a weak edge in the figure while its fitted weight remains visible in **W**.
 
-## Methods and reproducibility
+## Reproducibility
 
-The module and the [standalone R scripts](inst/standalone/) call the same scientific functions in [R/kernel.R](R/kernel.R). The standalone scripts handle file input, console output and export. Keep the source archive structure intact when running `PSYNET_main.R`; alternatively, install PSYNET in R so that the scripts can load the shared functions from its namespace. The original standalone defaults and statistical calculations are unchanged.
+For reproducible bootstrap results, use the same random seed, R version, and package versions, and run the bootstrap on a single core. Parallel processing may yield different resamples across runs.
 
-Two [validation datasets](validation/datasets/) contain 200 simulated observations and ten nodes each, one ordinal and one continuous. Numerical regression tests compare the shared kernel with a frozen copy of the preceding standalone implementation. The reference scripts are identified by SHA-256 checksums in `tests/testthat/fixtures/oracle-0.21.33/manifest.json`.
-
-With the package and its suggested dependencies installed, run the standard R checks from the source directory that contains `DESCRIPTION`.
-
-```sh
-R CMD build .
-R CMD check --no-manual PSYNET_1.8.8.tar.gz
-```
-
-The extended parity, cache, interface and figure checks remain in [tools](tools/). From the source directory, run:
-
-```sh
-Rscript tools/verify-parity.R --datasets
-Rscript tools/verify-parity.R --extended
-Rscript tools/verify-cache-combinations.R
-Rscript tools/verify-interface-state.R
-node tests/ui-bootstrap-migration.js
-```
-
-The Solid 2.7.41 dependency snapshot predates bootnet 1.8. The standard jamovi build uses the CRAN mirror revisions of mantar 0.2.0 and bootnet 1.8 listed in `DESCRIPTION`. The Windows build uses the corresponding versioned binaries and verifies their SHA-256 checksums.
-
-Use the same R and dependency versions when comparing numerical results. Serial bootstrap runs use the configured seed; bootnet 1.8 does not guarantee identical resamples across fresh parallel runs. Bootstrap Details records the versions and processing settings used for each completed batch.
-
-## Opening earlier analyses
-
-When version 1.8.8 runs an analysis, it saves the extracted results and plot data. Opening, exporting and saving an older document can preserve its historical core until this first analysis cycle. From the first redraw, the renderer ignores stored plotting expressions. A new bootstrap reconstructs the fitted model from the current data and settings.
-
-Opening or exporting a saved analysis converts a text resample count to an integer before jamovi validates the options. A valid positive count is preserved. An empty or invalid count becomes 1000. In both cases **Run bootstrap** is turned off. Enable it when you want to request new resamples. Opening the options panel and saving the document stores the updated controls.
-
-For a 0.21.33 network, PSYNET checks the saved fingerprint against the current data, model settings, R version, RNG configuration and dependency versions. Matching bootstrap results retain their original estimates and batch details. When the fingerprint differs, recalculate the network to display current results.
+Two [validation datasets](validation/datasets/) contain 200 simulated observations and ten nodes each, one ordinal and one continuous. 
 
 [Network modelling · Borsboom et al. (2021)](https://doi.org/10.1038/s43586-021-00055-w) · [Accuracy and stability · Epskamp et al. (2018)](https://doi.org/10.3758/s13428-017-0862-1) · [Neuropsychological applications · Tosi & Romano (2026)](https://doi.org/10.1111/jnp.70076)
 
